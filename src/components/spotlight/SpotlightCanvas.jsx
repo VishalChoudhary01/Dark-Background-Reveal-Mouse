@@ -7,8 +7,15 @@ import {
   spotlightVertexShader,
 } from "./spotlight-shader";
 
-function SpotlightCanvas() {
+function SpotlightCanvas({ theme = "light" }) {
   const canvasRef = useRef(null);
+  const themeRef = useRef(theme);
+  const renderRef = useRef(null);
+  themeRef.current = theme;
+
+  useEffect(() => {
+    renderRef.current?.();
+  }, [theme]);
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const active = useMotionValue(0);
@@ -94,8 +101,14 @@ function SpotlightCanvas() {
         const dpr = renderer.getPixelRatio();
         uniforms.uPointer.value.set(smoothX.get() * dpr, smoothY.get() * dpr);
         uniforms.uActive.value = smoothActive.get();
+        uniforms.uDarkness.value =
+          themeRef.current === "dark"
+            ? SPOTLIGHT_CONFIG.darkModeDarkness
+            : SPOTLIGHT_CONFIG.darkness;
         renderer.render(scene, camera);
       };
+
+      renderRef.current = render;
 
       const unsubscribeX = smoothX.on("change", render);
       const unsubscribeY = smoothY.on("change", render);
@@ -151,6 +164,7 @@ function SpotlightCanvas() {
 
       return () => {
         disposed = true;
+        renderRef.current = null;
         unsubscribeX();
         unsubscribeY();
         unsubscribeActive();
