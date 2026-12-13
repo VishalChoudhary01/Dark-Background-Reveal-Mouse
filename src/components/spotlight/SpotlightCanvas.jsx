@@ -123,11 +123,11 @@ function SpotlightCanvas({ theme = "light" }) {
 
         if (!pointerInside) {
           pointerInside = true;
+          // Re-entry starts at the live cursor position; only the aperture size animates.
           pointerX.jump(event.clientX);
           pointerY.jump(event.clientY);
           smoothX.jump(event.clientX);
           smoothY.jump(event.clientY);
-          active.set(1);
         } else {
           pointerX.set(event.clientX);
           pointerY.set(event.clientY);
