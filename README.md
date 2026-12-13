@@ -82,3 +82,21 @@ The current values are tuned for a broad, soft desktop reveal. Adjust radius and
 ## Global integration
 
 SpotlightCanvas is mounted once at the application shell level. New sections and components are automatically covered; they do not need spotlight-specific classes or duplicated markup.
+
+
+## Editorial photography
+
+The homepage uses a curated set of photographs hosted by Unsplash. Image sizing is requested through the Unsplash image CDN, while each photo entry keeps its original Unsplash page, photographer credit, and descriptive alt text in `src/data/gallery.js`.
+
+Photographs are used under the Unsplash License:
+- [Anastashia Nadya Angkasa — Architectural passage](https://unsplash.com/photos/modern-architectural-passage-with-sunlight-and-shadows-XnAubvnRnYU)
+- [Miguel Picq — Concrete courtyard](https://unsplash.com/photos/minimalist-concrete-courtyard-with-white-furniture-plants-and-geometric-shadows-poEga0PVyPs)
+- [Johnny Ho — Concrete hallway](https://unsplash.com/photos/concrete-hallway-with-dramatic-light-and-shadow-Nmr7gGlfOXg)
+- [GONG TY — Minimalist sculpture gallery](https://unsplash.com/photos/modern-sculptures-in-a-minimalist-exhibition-space-lfYJqoe1c7g)
+- [Maria Lupan — Stone and marble still life](https://unsplash.com/photos/coral-and-stones-stacked-on-marble-slabs-tZazecUVh7w)
+- [Liana S — Sunlight on concrete floor](https://unsplash.com/photos/sunlight-reflecting-on-a-concrete-floor-indoors-1RDclPFRD2w)
+- [Fumiaki Hayashi — Sunlight through blinds](https://unsplash.com/photos/sunlight-streams-through-blinds-onto-modern-interior-architecture-jPfQE8paD04)
+- [Mountain mist — Unsplash](https://unsplash.com/photos/une-vue-sur-une-montagne-couverte-de-brouillard-atCOAzc9v3g)
+- [Johannes Plenio — Through the fog](https://unsplash.com/photos/gray-rocky-mountain-with-trees-during-golden-hour-photo-51TpweqbK0E)
+
+The homepage keeps its editorial photography data separate from the presentation components. Replace or reorder imagery by editing `src/data/gallery.js`.
