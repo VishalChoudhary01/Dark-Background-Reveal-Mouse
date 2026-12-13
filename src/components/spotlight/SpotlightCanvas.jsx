@@ -152,7 +152,6 @@ function SpotlightCanvas() {
         geometry?.dispose();
         material?.dispose();
         renderer?.dispose();
-        renderer?.forceContextLoss();
       };
     } catch (error) {
       // WebGL is an enhancement. Initialization failure must not affect usability.
@@ -165,7 +164,6 @@ function SpotlightCanvas() {
       geometry?.dispose();
       material?.dispose();
       renderer?.dispose();
-      renderer?.forceContextLoss();
     };
   }, [active, pointerX, pointerY, smoothActive, smoothX, smoothY]);
 
