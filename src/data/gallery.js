@@ -8,6 +8,12 @@ export const photos = {
     source: "https://unsplash.com/photos/modern-architectural-passage-with-sunlight-and-shadows-XnAubvnRnYU",
     photographer: "Anastashia Nadya Angkasa",
   },
+  orbitStudy: {
+    src: unsplash("photo-1751819224947-01b829fbb4ce", 1500),
+    alt: "Sculptural concrete architecture in Lisbon illuminated by direct sunlight",
+    source: "https://unsplash.com/photos/concrete-architecture-is-illuminated-by-sunlight-v-JGPAR6Rn0",
+    photographer: "Aleksandr Zaitsev",
+  },
   courtyard: {
     src: unsplash("photo-1783315943625-6c00dc4b265b", 1600),
     alt: "An overhead view into a quiet modern concrete courtyard with planting and warm sunlight",

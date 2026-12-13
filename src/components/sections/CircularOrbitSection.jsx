@@ -80,8 +80,8 @@ function CircularOrbitSection() {
           className="relative order-2 mx-auto w-full max-w-[510px] tablet:max-w-[min(100%,570px)]"
         >
           <CircularTextOrbit
-            imageSrc={photos.modernHouse.src}
-            imageAlt={photos.modernHouse.alt}
+            imageSrc={photos.orbitStudy.src}
+            imageAlt={photos.orbitStudy.alt}
           />
         </motion.div>
       </div>
