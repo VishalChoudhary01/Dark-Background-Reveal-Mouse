@@ -14,7 +14,7 @@ function ThemeToggle({ theme, onToggle }) {
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >
       <motion.svg
-        className="block size-[19px]"
+        className="block size-[21px]"
         viewBox="0 0 24 24"
         aria-hidden="true"
         fill="none"
@@ -23,16 +23,18 @@ function ThemeToggle({ theme, onToggle }) {
       >
         {isDark ? (
           <>
-            <circle cx="12" cy="12" r="3.7" stroke="currentColor" strokeWidth="1.45" />
-            <path d="M12 2.5v2M12 19.5v2M21.5 12h-2M4.5 12h-2m16.2-6.7-1.4 1.4M6.7 17.3l-1.4 1.4m12 0-1.4-1.4M6.7 6.7 5.3 5.3" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" />
+            <circle cx="12" cy="12" r="4.1" fill="currentColor" />
+            <path
+              d="M12 2.4v2.1M12 19.5v2.1M2.4 12h2.1M19.5 12h2.1M5.22 5.22l1.49 1.49m10.58 10.58 1.49 1.49m0-13.56-1.49 1.49M6.71 17.29l-1.49 1.49"
+              stroke="currentColor"
+              strokeWidth="2.1"
+              strokeLinecap="round"
+            />
           </>
         ) : (
           <path
-            d="M19.1 14.2A7.9 7.9 0 0 1 9.8 4.9a8.2 8.2 0 1 0 9.3 9.3Z"
-            stroke="currentColor"
-            strokeWidth="1.45"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+            d="M20.15 15.1A8.45 8.45 0 0 1 8.9 3.85 8.55 8.55 0 1 0 20.15 15.1Z"
+            fill="currentColor"
           />
         )}
       </motion.svg>
@@ -58,24 +60,24 @@ function Header({ theme, onThemeToggle }) {
         </span>
       </a>
 
-      <nav className="hidden items-center justify-center gap-[clamp(23px,3.2vw,48px)] tablet:flex" aria-label="Main navigation">
+      <nav className="hidden items-center justify-center gap-[clamp(20px,2.5vw,36px)] tablet:flex" aria-label="Main navigation">
         <a
-          className="group relative inline-flex items-center gap-2 py-2.5 font-mono text-[9px] tracking-[0.035em] text-ink-soft transition-colors duration-200 hover:text-ink after:absolute after:bottom-0.5 after:left-0 after:right-0 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-[260ms] after:ease-[cubic-bezier(0.22,1,0.36,1)] after:content-[''] hover:after:scale-x-100"
+          className="group relative inline-flex items-center gap-2 py-2.5 font-sans text-[12px] font-semibold tracking-[0.005em] text-ink transition-colors duration-200 hover:text-ink after:absolute after:bottom-0.5 after:left-0 after:right-0 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-[260ms] after:ease-[cubic-bezier(0.22,1,0.36,1)] after:content-[''] hover:after:scale-x-100"
           href="#principle"
         >
-          <span className="text-[7px] text-accent opacity-80">01</span> Perspective
+          <span className="font-mono text-[9px] font-medium text-accent opacity-90">01</span> Perspective
         </a>
         <a
-          className="group relative inline-flex items-center gap-2 py-2.5 font-mono text-[9px] tracking-[0.035em] text-ink-soft transition-colors duration-200 hover:text-ink after:absolute after:bottom-0.5 after:left-0 after:right-0 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-[260ms] after:ease-[cubic-bezier(0.22,1,0.36,1)] after:content-[''] hover:after:scale-x-100"
+          className="group relative inline-flex items-center gap-2 py-2.5 font-sans text-[12px] font-semibold tracking-[0.005em] text-ink transition-colors duration-200 hover:text-ink after:absolute after:bottom-0.5 after:left-0 after:right-0 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-[260ms] after:ease-[cubic-bezier(0.22,1,0.36,1)] after:content-[''] hover:after:scale-x-100"
           href="#gallery"
         >
-          <span className="text-[7px] text-accent opacity-80">02</span> Gallery
+          <span className="font-mono text-[9px] font-medium text-accent opacity-90">02</span> Gallery
         </a>
         <a
-          className="group relative inline-flex items-center gap-2 py-2.5 font-mono text-[9px] tracking-[0.035em] text-ink-soft transition-colors duration-200 hover:text-ink after:absolute after:bottom-0.5 after:left-0 after:right-0 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-[260ms] after:ease-[cubic-bezier(0.22,1,0.36,1)] after:content-[''] hover:after:scale-x-100"
+          className="group relative inline-flex items-center gap-2 py-2.5 font-sans text-[12px] font-semibold tracking-[0.005em] text-ink transition-colors duration-200 hover:text-ink after:absolute after:bottom-0.5 after:left-0 after:right-0 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-[260ms] after:ease-[cubic-bezier(0.22,1,0.36,1)] after:content-[''] hover:after:scale-x-100"
           href="#stories"
         >
-          <span className="text-[7px] text-accent opacity-80">03</span> Stories
+          <span className="font-mono text-[9px] font-medium text-accent opacity-90">03</span> Stories
         </a>
       </nav>
 
