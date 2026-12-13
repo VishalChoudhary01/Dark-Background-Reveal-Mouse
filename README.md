@@ -378,7 +378,7 @@ Vite writes the production output to `dist/` using its default build configurati
 
 ## Deployment
 
-The live experience is deployed at [dark-background-reveal-mouse.vercel.app](https://luma-field-spotlight.vercel.app/).
+The live experience is deployed at [luma-field-spotlight.vercel.app](https://luma-field-spotlight.vercel.app/).
 
 No custom `vercel.json` or other repository-specific Vercel deployment configuration is present in the inspected source tree. The Vercel project settings therefore remain the source of truth for deployment configuration. The application build command is `npm run build`, and the standard Vite output directory is `dist`.
 
