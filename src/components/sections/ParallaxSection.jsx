@@ -192,13 +192,13 @@ function ParallaxSection() {
         />
 
         <div className="pointer-events-none absolute inset-0 border-y border-white/10" />
-        <div className="pointer-events-none absolute inset-x-[22px] top-[22px] z-30 flex items-center justify-between font-mono text-[7px] tracking-[0.13em] text-white/65 mobile:inset-x-6 mobile:top-7 mobile:text-[8px] tablet:inset-x-[clamp(40px,8vw,128px)]">
+        <div className="pointer-events-none absolute inset-x-[22px] top-[22px] z-30 flex items-center justify-between gap-4 rounded-[3px] border border-white/20 bg-[rgba(8,10,9,0.44)] px-3.5 py-3 font-mono text-[7px] tracking-[0.13em] text-white/80 shadow-[0_16px_48px_rgba(0,0,0,0.2)] backdrop-blur-xl backdrop-saturate-150 mobile:inset-x-6 mobile:top-7 mobile:px-4 mobile:text-[8px] tablet:inset-x-[clamp(40px,8vw,128px)]">
           <span>07 / 08 — AN ARCHITECTURAL STUDY</span>
-          <span className="hidden mobile:inline">COURTYARD STUDY / 01</span>
+          <span className="shrink-0 text-right text-[#d5c09a]">COURTYARD STUDY / 01</span>
         </div>
 
         <motion.div
-          className="absolute left-[22px] top-[22%] z-20 max-w-[540px] mobile:left-6 mobile:top-[24%] tablet:left-[clamp(40px,8vw,128px)]"
+          className="absolute left-[22px] top-[22%] z-20 w-[calc(100%-44px)] max-w-[560px] rounded-[4px] border border-white/20 bg-[rgba(8,10,9,0.46)] p-5 shadow-[0_24px_70px_rgba(0,0,0,0.26)] backdrop-blur-xl backdrop-saturate-150 mobile:left-6 mobile:top-[24%] mobile:w-[min(560px,calc(100%-48px))] mobile:p-7 tablet:left-[clamp(40px,8vw,128px)] tablet:p-8"
           style={scrollStyle({
             y: openingTitleY,
             opacity: openingTitleOpacity,
@@ -221,7 +221,7 @@ function ParallaxSection() {
         </motion.div>
 
         <motion.div
-          className="absolute bottom-[15%] right-[22px] z-20 max-w-[390px] text-right mobile:right-6 tablet:right-[clamp(40px,8vw,128px)]"
+          className="absolute bottom-[15%] right-[22px] z-20 w-[calc(100%-44px)] max-w-[430px] rounded-[4px] border border-white/20 bg-[rgba(8,10,9,0.46)] p-5 text-right shadow-[0_24px_70px_rgba(0,0,0,0.26)] backdrop-blur-xl backdrop-saturate-150 mobile:right-6 mobile:w-[min(430px,calc(100%-48px))] mobile:p-7 tablet:right-[clamp(40px,8vw,128px)] tablet:p-8"
           style={scrollStyle({
             y: finalTitleY,
             opacity: finalTitleOpacity,
@@ -241,14 +241,14 @@ function ParallaxSection() {
         </motion.div>
 
         <motion.div
-          className="pointer-events-none absolute bottom-[8%] left-[22px] z-30 font-mono text-[7px] tracking-[0.12em] text-white/55 mobile:left-6 mobile:text-[8px] tablet:left-[clamp(40px,8vw,128px)]"
+          className="pointer-events-none absolute bottom-[8%] left-[22px] z-30 rounded-[3px] border border-white/15 bg-[rgba(8,10,9,0.38)] px-3.5 py-2.5 font-mono text-[7px] tracking-[0.12em] text-white/75 shadow-[0_12px_36px_rgba(0,0,0,0.18)] backdrop-blur-lg mobile:left-6 mobile:text-[8px] tablet:left-[clamp(40px,8vw,128px)]"
           style={scrollStyle({ opacity: detailOpacity })}
         >
           <span className="block">CONCRETE / SHADOW / OPENING</span>
           <span className="mt-2 block text-[#d5c09a]">SCROLL TO REVEAL THE SPACE ↓</span>
         </motion.div>
 
-        <div className="pointer-events-none absolute bottom-7 right-[22px] z-30 font-mono text-[7px] tracking-[0.13em] text-white/55 mobile:right-6 mobile:text-[8px] tablet:right-[clamp(40px,8vw,128px)]">
+        <div className="pointer-events-none absolute bottom-7 right-[22px] z-30 rounded-[3px] border border-white/15 bg-[rgba(8,10,9,0.38)] px-3 py-2 font-mono text-[7px] tracking-[0.13em] text-white/75 shadow-[0_12px_36px_rgba(0,0,0,0.18)] backdrop-blur-lg mobile:right-6 mobile:text-[8px] tablet:right-[clamp(40px,8vw,128px)]">
           PHOTOGRAPHY / MIGUEL PICQ
         </div>
       </div>
