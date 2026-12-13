@@ -11,7 +11,7 @@ function ArrowIcon() {
   );
 }
 
-function Hero() {
+function Hero({ onImageReady, entered = false }) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -20,13 +20,13 @@ function Hero() {
       id="top"
     >
       <div className="relative z-[2] w-full min-w-0">
-        <Reveal>
+        <Reveal active={entered}>
           <p className="flex items-center gap-3 font-mono text-[9px] leading-[1.55] tracking-[0.13em] text-ink-muted">
             <span className="inline-block h-px w-[25px] bg-current" />
             AN EDITORIAL WORLD OF LIGHT
           </p>
         </Reveal>
-        <Reveal delay={0.08}>
+        <Reveal delay={0.08} active={entered}>
           <h1 className="mt-6 max-w-none font-display text-[clamp(60px,13.5vw,80px)] font-medium leading-[0.92] tracking-[-0.095em] text-ink mobile:mt-[31px] mobile:text-[clamp(68px,12vw,100px)] tablet:text-[clamp(66px,7.15vw,112px)] tablet:leading-[0.92] tablet:max-[1100px]:text-[clamp(58px,7.2vw,86px)]">
             See beyond
             <br />
@@ -35,7 +35,7 @@ function Hero() {
             the <em className="font-serif font-normal tracking-[-0.075em] text-accent">eye.</em>
           </h1>
         </Reveal>
-        <Reveal delay={0.16}>
+        <Reveal delay={0.16} active={entered}>
           <p className="mt-[27px] max-w-[500px] text-[13px] leading-[1.95] text-ink-soft mobile:text-[14px]">
             A visual exploration of light, form, texture, and the beauty
             hidden in ordinary moments.
@@ -62,6 +62,7 @@ function Hero() {
         className="relative w-full min-w-0"
         delay={0.12}
         y={34}
+        active={entered}
       >
         <div className="relative h-[460px] w-full overflow-hidden bg-paper-deep mobile:h-[clamp(450px,85vw,650px)] tablet:h-[clamp(500px,55vw,710px)]">
           <Photo
@@ -70,6 +71,8 @@ function Hero() {
             loading="eager"
             fetchPriority="high"
             sizes="(max-width: 720px) 100vw, 48vw"
+            onLoad={onImageReady}
+            onError={onImageReady}
           />
           <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(10,10,9,0.28),transparent_29%,transparent_65%,rgba(10,10,9,0.54))]" />
           <div className="absolute left-[22px] right-[22px] top-[21px] flex justify-between gap-3 font-mono text-[8px] tracking-[0.11em] text-[rgba(250,247,237,0.78)]">

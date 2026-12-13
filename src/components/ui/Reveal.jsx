@@ -6,14 +6,29 @@ function Reveal({
   delay = 0,
   y = 28,
   once = true,
+  active,
 }) {
   const shouldReduceMotion = useReducedMotion();
+  const controlledByPageEntry = typeof active === "boolean";
 
   return (
     <motion.div
       className={className}
-      initial={shouldReduceMotion ? false : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={
+        shouldReduceMotion || controlledByPageEntry
+          ? false
+          : { opacity: 0, y }
+      }
+      animate={
+        controlledByPageEntry
+          ? shouldReduceMotion || active
+            ? { opacity: 1, y: 0 }
+            : { opacity: 0, y }
+          : undefined
+      }
+      whileInView={
+        controlledByPageEntry ? undefined : { opacity: 1, y: 0 }
+      }
       viewport={{ once, amount: 0.16 }}
       transition={{
         duration: shouldReduceMotion ? 0 : 0.78,

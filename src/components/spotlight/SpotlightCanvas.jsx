@@ -7,19 +7,31 @@ import {
   spotlightVertexShader,
 } from "./spotlight-shader";
 
-function SpotlightCanvas({ theme = "light" }) {
+function randomBetween(min, max) {
+  if (max <= min) return (min + max) * 0.5;
+  return min + Math.random() * (max - min);
+}
+
+function SpotlightCanvas({ theme = "light", mode = "pointer" }) {
   const canvasRef = useRef(null);
   const themeRef = useRef(theme);
+  const modeRef = useRef(mode);
   const renderRef = useRef(null);
   themeRef.current = theme;
+  modeRef.current = mode;
 
   useEffect(() => {
     renderRef.current?.();
   }, [theme]);
 
-  const pointerX = useMotionValue(0);
-  const pointerY = useMotionValue(0);
-  const active = useMotionValue(0);
+  const initialX =
+    mode === "ambient" && typeof window !== "undefined" ? window.innerWidth * 0.5 : 0;
+  const initialY =
+    mode === "ambient" && typeof window !== "undefined" ? window.innerHeight * 0.5 : 0;
+
+  const pointerX = useMotionValue(initialX);
+  const pointerY = useMotionValue(initialY);
+  const active = useMotionValue(mode === "ambient" ? 1 : 0);
 
   const smoothX = useSpring(pointerX, SPOTLIGHT_CONFIG.spring);
   const smoothY = useSpring(pointerY, SPOTLIGHT_CONFIG.spring);
@@ -33,7 +45,7 @@ function SpotlightCanvas({ theme = "light" }) {
     const finePointer = window.matchMedia("(pointer: fine) and (hover: hover)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    // Touch-first devices and reduced-motion users get the unobstructed page.
+    // Touch-first devices and reduced-motion users get a clean static loader.
     if (!finePointer.matches || reducedMotion.matches) {
       canvas.style.display = "none";
       return undefined;
@@ -78,7 +90,9 @@ function SpotlightCanvas({ theme = "light" }) {
         uRadius: { value: SPOTLIGHT_CONFIG.radius },
         uFeather: { value: SPOTLIGHT_CONFIG.feather },
         uDarkness: { value: SPOTLIGHT_CONFIG.darkness },
-        uActive: { value: 0 },
+        uActive: { value: modeRef.current === "ambient" ? 1 : 0 },
+        uGlowColor: { value: new THREE.Color(SPOTLIGHT_CONFIG.ambientLightGlowColor) },
+        uGlowStrength: { value: 0 },
       };
 
       material = new THREE.ShaderMaterial({
@@ -101,13 +115,30 @@ function SpotlightCanvas({ theme = "light" }) {
         if (disposed || !renderer || !uniforms) return;
 
         const dpr = renderer.getPixelRatio();
+        const isAmbient = modeRef.current === "ambient";
+        const isDark = themeRef.current === "dark";
+
         uniforms.uPointer.value.set(smoothX.get() * dpr, smoothY.get() * dpr);
         uniforms.uActive.value = smoothActive.get();
         uniforms.uRadius.value = SPOTLIGHT_CONFIG.radius * smoothRadius.get();
-        uniforms.uDarkness.value =
-          themeRef.current === "dark"
+        uniforms.uDarkness.value = isAmbient
+          ? isDark
+            ? SPOTLIGHT_CONFIG.ambientDarkModeDarkness
+            : SPOTLIGHT_CONFIG.ambientDarkness
+          : isDark
             ? SPOTLIGHT_CONFIG.darkModeDarkness
             : SPOTLIGHT_CONFIG.darkness;
+        uniforms.uGlowStrength.value = isAmbient
+          ? isDark
+            ? SPOTLIGHT_CONFIG.ambientDarkGlow
+            : SPOTLIGHT_CONFIG.ambientLightGlow
+          : 0;
+        uniforms.uGlowColor.value.setHex(
+          isDark
+            ? SPOTLIGHT_CONFIG.ambientDarkGlowColor
+            : SPOTLIGHT_CONFIG.ambientLightGlowColor
+        );
+
         renderer.render(scene, camera);
       };
 
@@ -119,7 +150,7 @@ function SpotlightCanvas({ theme = "light" }) {
       const unsubscribeRadius = smoothRadius.on("change", render);
 
       const handlePointerMove = (event) => {
-        if (event.pointerType === "touch") return;
+        if (modeRef.current === "ambient" || event.pointerType === "touch") return;
 
         if (!pointerInside) {
           pointerInside = true;
@@ -137,6 +168,7 @@ function SpotlightCanvas({ theme = "light" }) {
       };
 
       const handlePointerLeave = () => {
+        if (modeRef.current === "ambient") return;
         pointerInside = false;
         active.set(0);
       };
@@ -153,7 +185,11 @@ function SpotlightCanvas({ theme = "light" }) {
       };
 
       const handleVisibilityChange = () => {
-        if (document.visibilityState === "hidden") active.set(0);
+        if (document.visibilityState === "hidden") {
+          active.set(0);
+        } else if (modeRef.current === "ambient") {
+          active.set(1);
+        }
       };
 
       const handleContextLost = (event) => {
@@ -200,6 +236,51 @@ function SpotlightCanvas({ theme = "light" }) {
       renderer?.dispose();
     };
   }, [active, pointerX, pointerY, smoothActive, smoothRadius, smoothX, smoothY]);
+
+  useEffect(() => {
+    if (mode !== "ambient") {
+      active.set(0);
+      return undefined;
+    }
+
+    const finePointer = window.matchMedia("(pointer: fine) and (hover: hover)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!finePointer.matches || reducedMotion.matches) return undefined;
+
+    active.set(1);
+
+    const centerX = window.innerWidth * 0.5;
+    const centerY = window.innerHeight * 0.5;
+    pointerX.jump(centerX);
+    pointerY.jump(centerY);
+    smoothX.jump(centerX);
+    smoothY.jump(centerY);
+
+    let timer;
+    const drift = () => {
+      const horizontalMargin = Math.min(
+        SPOTLIGHT_CONFIG.radius + SPOTLIGHT_CONFIG.feather * 0.45,
+        window.innerWidth * 0.24
+      );
+      const verticalMargin = Math.min(
+        SPOTLIGHT_CONFIG.radius + SPOTLIGHT_CONFIG.feather * 0.35,
+        window.innerHeight * 0.24
+      );
+
+      pointerX.set(randomBetween(horizontalMargin, window.innerWidth - horizontalMargin));
+      pointerY.set(randomBetween(verticalMargin, window.innerHeight - verticalMargin));
+      timer = window.setTimeout(
+        drift,
+        SPOTLIGHT_CONFIG.ambientMoveMinMs +
+          Math.random() *
+            (SPOTLIGHT_CONFIG.ambientMoveMaxMs - SPOTLIGHT_CONFIG.ambientMoveMinMs)
+      );
+    };
+
+    timer = window.setTimeout(drift, SPOTLIGHT_CONFIG.ambientStartDelayMs);
+
+    return () => window.clearTimeout(timer);
+  }, [mode, active, pointerX, pointerY, smoothX, smoothY]);
 
   return (
     <canvas

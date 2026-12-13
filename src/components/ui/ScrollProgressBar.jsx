@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 const INITIAL_METRICS = {
   progress: 0,
-  thumbHeight: 36,
+  thumbHeight: 32,
   trackHeight: 144,
   scrollable: false,
 };
@@ -25,7 +25,7 @@ function ScrollProgressBar({ lenisRef }) {
     const trackHeight = railRef.current?.clientHeight || 144;
     const thumbHeight = Math.min(
       trackHeight,
-      Math.max(36, trackHeight * (viewportHeight / Math.max(scrollHeight, 1)))
+      Math.max(28, trackHeight * (viewportHeight / Math.max(scrollHeight, 1)))
     );
     const scrollTop = window.scrollY || root.scrollTop || 0;
 

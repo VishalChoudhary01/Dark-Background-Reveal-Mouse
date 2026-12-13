@@ -4,6 +4,8 @@ function Photo({
   loading = "lazy",
   fetchPriority,
   sizes = "(max-width: 720px) 100vw, 50vw",
+  onLoad,
+  onError,
 }) {
   return (
     <img
@@ -14,6 +16,8 @@ function Photo({
       decoding="async"
       fetchPriority={fetchPriority}
       sizes={sizes}
+      onLoad={onLoad}
+      onError={onError}
     />
   );
 }
