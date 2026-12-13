@@ -43,10 +43,27 @@ The canvas uses pointer-events: none, so links, buttons, text selection, and scr
 ~~~text
 src/
   components/
+    layout/
+      Header.jsx
+      Footer.jsx
+    sections/
+      Hero.jsx
+      Philosophy.jsx
+      ImageBanner.jsx
+      VisualGallery.jsx
+      EditorialStories.jsx
+      LandscapeFeature.jsx
+      Manifesto.jsx
+      ClosingSection.jsx
     spotlight/
       SpotlightCanvas.jsx
       spotlight-config.js
       spotlight-shader.js
+    ui/
+      Photo.jsx
+      Reveal.jsx
+  data/
+    gallery.js
   App.jsx
   index.css
   main.jsx
