@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { ReactLenis } from "lenis/react";
 import Header from "./components/layout/Header";
@@ -14,9 +14,11 @@ import Manifesto from "./components/sections/Manifesto";
 import ClosingSection from "./components/sections/ClosingSection";
 import ParallaxSection from "./components/sections/ParallaxSection";
 import SpotlightCanvas from "./components/spotlight/SpotlightCanvas";
+import ScrollProgressBar from "./components/ui/ScrollProgressBar";
 
 function App() {
   const shouldReduceMotion = useReducedMotion();
+  const lenisRef = useRef(null);
   const [theme, setTheme] = useState(() => {
     if (document.documentElement.dataset.theme === "dark") return "dark";
 
@@ -48,7 +50,7 @@ function App() {
   const page = (
     <div className="relative isolate min-h-screen overflow-clip bg-paper text-ink transition-colors duration-[360ms]">
       <Header theme={theme} onThemeToggle={handleThemeToggle} />
-      <main>
+      <main id="main-content">
         <Hero />
         <Philosophy />
         <ImageBanner />
@@ -62,6 +64,7 @@ function App() {
       </main>
       <Footer />
       <SpotlightCanvas theme={theme} />
+      <ScrollProgressBar lenisRef={lenisRef} />
       <div
         className="pointer-events-none fixed bottom-6 right-6 z-[71] flex items-center gap-2 font-mono text-[8px] tracking-[0.12em] text-ink-muted max-[559px]:hidden"
         aria-hidden="true"
@@ -76,6 +79,7 @@ function App() {
 
   return (
     <ReactLenis
+      ref={lenisRef}
       root
       options={{
         lerp: 0.085,

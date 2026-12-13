@@ -30,6 +30,9 @@
   --ink-muted: #858274;
   --line: rgba(28, 28, 26, 0.17);
   --accent: #917a58;
+  --scrollbar-track: rgba(28, 28, 26, 0.12);
+  --scrollbar-thumb: rgba(145, 122, 88, 0.62);
+  --scrollbar-thumb-hover: #917a58;
 }
 
 :root[data-theme="dark"] {
@@ -42,6 +45,9 @@
   --ink-muted: #858274;
   --line: rgba(231, 224, 207, 0.13);
   --accent: #c5ad83;
+  --scrollbar-track: rgba(231, 224, 207, 0.13);
+  --scrollbar-thumb: rgba(197, 173, 131, 0.64);
+  --scrollbar-thumb-hover: #c5ad83;
 }
 
 @layer base {
@@ -95,3 +101,112 @@
 .noise-overlay {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
 }
+
+
+/* Hide browser scrollbar chrome without disabling native page scrolling. */
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* A small draggable page-position indicator, styled by the active theme. */
+.custom-scrollbar {
+  position: fixed;
+  z-index: 80;
+  top: 50%;
+  right: 10px;
+  display: flex;
+  width: 18px;
+  height: clamp(112px, 19vh, 168px);
+  align-items: flex-start;
+  justify-content: center;
+  transform: translateY(-50%);
+  cursor: grab;
+  touch-action: none;
+  opacity: 0.64;
+  transition: opacity 220ms ease;
+  outline: none;
+}
+
+.custom-scrollbar[hidden] {
+  display: none;
+}
+
+.custom-scrollbar:hover,
+.custom-scrollbar:focus-visible,
+.custom-scrollbar.is-dragging {
+  opacity: 1;
+}
+
+.custom-scrollbar.is-dragging {
+  cursor: grabbing;
+}
+
+.custom-scrollbar__track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  border-radius: 999px;
+  background: var(--scrollbar-track);
+  transition: width 180ms ease, background-color 180ms ease;
+}
+
+.custom-scrollbar__thumb {
+  position: absolute;
+  top: 0;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--scrollbar-thumb);
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.08);
+  transition: width 180ms ease, background-color 180ms ease;
+  will-change: transform;
+}
+
+.custom-scrollbar:hover .custom-scrollbar__thumb,
+.custom-scrollbar:focus-visible .custom-scrollbar__thumb,
+.custom-scrollbar.is-dragging .custom-scrollbar__thumb {
+  width: 5px;
+  background: var(--scrollbar-thumb-hover);
+}
+
+.custom-scrollbar:focus-visible::after {
+  position: absolute;
+  inset: -5px 0;
+  border: 1px solid var(--scrollbar-thumb-hover);
+  border-radius: 999px;
+  content: "";
+  opacity: 0.35;
+}
+
+@media (max-width: 559px) {
+  .custom-scrollbar {
+    right: 3px;
+    width: 14px;
+    height: clamp(88px, 16vh, 128px);
+    opacity: 0.48;
+  }
+
+  .custom-scrollbar:hover,
+  .custom-scrollbar:focus-visible,
+  .custom-scrollbar.is-dragging {
+    opacity: 0.95;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-scrollbar,
+  .custom-scrollbar__track,
+  .custom-scrollbar__thumb {
+    transition: none;
+  }
+}
+

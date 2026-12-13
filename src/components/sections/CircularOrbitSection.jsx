@@ -63,7 +63,7 @@ function CircularOrbitSection() {
               </span>
             </a>
             <span className="font-mono text-[8px] tracking-[0.1em] text-ink-muted">
-              IMAGE / JOHNNY HO
+              IMAGE / ARCHITECTURE STUDY
             </span>
           </div>
         </motion.div>
@@ -80,8 +80,8 @@ function CircularOrbitSection() {
           className="relative order-2 mx-auto w-full max-w-[510px] tablet:max-w-[min(100%,570px)]"
         >
           <CircularTextOrbit
-            imageSrc={photos.corridor.src}
-            imageAlt={photos.corridor.alt}
+            imageSrc={photos.modernHouse.src}
+            imageAlt={photos.modernHouse.alt}
           />
         </motion.div>
       </div>
