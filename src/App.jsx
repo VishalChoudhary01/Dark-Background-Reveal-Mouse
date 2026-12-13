@@ -372,6 +372,8 @@ function Footer() {
 function App() {
   const shouldReduceMotion = useReducedMotion();
   const [theme, setTheme] = useState(() => {
+    if (document.documentElement.dataset.theme === "dark") return "dark";
+
     try {
       return localStorage.getItem("luma-field-theme") === "dark" ? "dark" : "light";
     } catch {
@@ -382,6 +384,9 @@ function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", theme === "dark" ? "#11130f" : "#e9e7e0");
 
     try {
       localStorage.setItem("luma-field-theme", theme);
