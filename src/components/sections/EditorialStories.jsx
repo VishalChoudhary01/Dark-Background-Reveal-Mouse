@@ -42,7 +42,7 @@ function EditorialStories() {
 
           return (
             <article
-              className="grid grid-cols-1 items-center gap-[25px] mobile:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] mobile:gap-7 tablet:gap-[clamp(50px,10vw,150px)]"
+              className={"grid grid-cols-1 items-center gap-[25px] mobile:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] mobile:gap-7 tablet:gap-[clamp(50px,10vw,150px)] " + (isRight ? "tablet:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]" : "tablet:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]")}
               key={story.id}
             >
               <Reveal

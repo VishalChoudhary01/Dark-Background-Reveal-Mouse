@@ -4,7 +4,7 @@ import Reveal from "../ui/Reveal";
 
 function LandscapeFeature() {
   return (
-    <section className="relative flex min-h-[660px] items-center overflow-hidden bg-[#31342d] px-[22px] py-[68px] text-[#f5f0e5] mobile:min-h-[700px] mobile:px-6 mobile:py-[68px] tablet:min-h-[clamp(620px,72vw,890px)] tablet:px-[clamp(24px,9.2vw,148px)] tablet:py-[clamp(60px,8vw,120px)]">
+    <section className="relative flex min-h-[660px] items-center overflow-hidden bg-[#31342d] px-[22px] py-[68px] text-[#f5f0e5] mobile:min-h-[clamp(620px,72vw,890px)] mobile:px-6 mobile:py-[68px] tablet:min-h-[clamp(620px,72vw,890px)] tablet:px-[clamp(24px,9.2vw,148px)] tablet:py-[clamp(60px,8vw,120px)]">
       <Photo
         image={photos.mountain}
         className="absolute inset-0 h-full w-full object-cover object-[center_54%]"

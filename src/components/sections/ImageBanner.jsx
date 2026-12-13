@@ -35,7 +35,7 @@ function ImageBanner() {
         </Reveal>
       </div>
       <motion.span
-        className="absolute bottom-[26%] right-[22px] font-mono text-[8px] tracking-[0.12em] text-[rgba(244,239,226,0.62)] [writing-mode:vertical-rl] mobile:right-6"
+        className="absolute bottom-[26%] right-[22px] font-mono text-[8px] tracking-[0.12em] text-[rgba(244,239,226,0.62)] [writing-mode:vertical-rl] max-[559px]:hidden mobile:right-6"
         animate={shouldReduceMotion ? undefined : { y: [0, -7, 0] }}
         transition={shouldReduceMotion ? undefined : { duration: 5, repeat: Infinity, ease: "easeInOut" }}
       >

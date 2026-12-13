@@ -43,7 +43,7 @@ function ThemeToggle({ theme, onToggle }) {
 
 function Header({ theme, onThemeToggle }) {
   return (
-    <header className="relative z-[60] grid min-h-[70px] grid-cols-[minmax(0,1fr)_auto] items-center gap-[18px] border-b border-line bg-paper px-5 transition-[background-color,border-color] duration-300 tablet:min-h-[86px] tablet:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] tablet:gap-[clamp(22px,4vw,64px)] tablet:px-[clamp(24px,5.6vw,88px)]">
+    <header className="relative z-[60] grid min-h-[70px] grid-cols-[minmax(0,1fr)_auto] items-center gap-[18px] border-b border-line bg-paper px-5 transition-[background-color,border-color] duration-300 mobile:min-h-[76px] mobile:px-[5vw] tablet:min-h-[86px] tablet:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] tablet:gap-[clamp(22px,4vw,64px)] tablet:px-[clamp(24px,5.6vw,88px)]">
       <a className="inline-flex w-fit items-center gap-3" href="#top" aria-label="Luma Field home">
         <span className="relative grid size-[31px] shrink-0 place-items-center rounded-full border border-accent font-display text-[16px] font-semibold text-accent after:absolute after:inset-1 after:rounded-full after:border after:border-line after:content-[''] tablet:size-[34px]">
           L

@@ -16,7 +16,7 @@ function Hero() {
 
   return (
     <section
-      className="relative grid min-h-[min(780px,calc(100svh-70px))] grid-cols-1 items-center gap-11 px-[22px] pb-[72px] pt-[65px] mobile:gap-11 mobile:px-6 mobile:pb-[82px] mobile:pt-[76px] tablet:min-h-[min(780px,calc(100svh-86px))] tablet:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] tablet:gap-[clamp(38px,5.3vw,84px)] tablet:px-[clamp(30px,7vw,112px)] tablet:pb-[clamp(90px,9vw,138px)] tablet:pt-[clamp(68px,7.2vw,112px)]"
+      className="relative grid min-h-[min(780px,calc(100svh-70px))] grid-cols-1 items-center gap-11 px-[22px] pb-[72px] pt-[65px] mobile:min-h-[min(780px,calc(100svh-76px))] mobile:gap-11 mobile:px-6 mobile:pb-[82px] mobile:pt-[76px] tablet:min-h-[min(780px,calc(100svh-86px))] tablet:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] tablet:gap-[clamp(38px,5.3vw,84px)] tablet:px-[clamp(30px,7vw,112px)] tablet:pb-[clamp(90px,9vw,138px)] tablet:pt-[clamp(68px,7.2vw,112px)]"
       id="top"
     >
       <div className="relative z-[2] w-full min-w-0">
