@@ -4,7 +4,23 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>dark-spotlight-reveal</title>
+    <meta
+      name="description"
+      content="Luma Field — an interactive study in light, contrast, and attention."
+    />
+    <meta name="theme-color" content="#e9e7e0" />
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("luma-field-theme");
+        if (savedTheme === "dark") {
+          document.documentElement.dataset.theme = "dark";
+          document.documentElement.style.colorScheme = "dark";
+        }
+      } catch {
+        // Continue with the default light theme when storage is unavailable.
+      }
+    </script>
+    <title>Luma Field — An Interactive Study in Light</title>
   </head>
   <body>
     <div id="root"></div>
