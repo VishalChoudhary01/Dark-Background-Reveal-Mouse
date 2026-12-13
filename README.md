@@ -84,7 +84,7 @@ Edit src/components/spotlight/spotlight-config.js:
 | spring | Pointer follow stiffness, damping, and mass |
 | activeSpring | Fade-in and fade-out response |
 
-The current values are tuned for a broad, soft desktop reveal. Adjust radius and feather together to change the illuminated footprint without introducing a hard edge.
+The current values are tuned for a broad, soft desktop reveal. The shader keeps a fully clear centre and eases into the darker surround only after the configured radius. Adjust radius and feather together to change the illuminated footprint without introducing a hard edge.
 
 ## Behaviour and accessibility
 
@@ -117,3 +117,10 @@ Photographs are used under the Unsplash License:
 - [Johannes Plenio — Through the fog](https://unsplash.com/photos/gray-rocky-mountain-with-trees-during-golden-hour-photo-51TpweqbK0E)
 
 The homepage keeps its editorial photography data separate from the presentation components. Replace or reorder imagery by editing `src/data/gallery.js`.
+
+
+## Refined hero, header, and gallery
+
+The hero uses a wider left content column and a balanced image column, without a fixed max-width page wrapper. The masthead uses a centred editorial navigation layout and a minimal icon-only theme control. The photo journal is a 10-frame responsive bento grid; its image data remains centralised in `src/data/gallery.js`.
+
+The dark palette uses deeper near-black surfaces with warm ivory typography and muted brass. The spotlight shader retains a fully transparent core and a separate soft feather region, while its initial pointer activation snaps directly to the first pointer event to avoid a dimmed first reveal.

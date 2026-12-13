@@ -5,6 +5,7 @@ import Reveal from "../ui/Reveal";
 
 function VisualGallery() {
   const shouldReduceMotion = useReducedMotion();
+  const total = String(galleryItems.length).padStart(2, "0");
 
   return (
     <section className="gallery-section section-pad" id="gallery">
@@ -26,7 +27,7 @@ function VisualGallery() {
             A collection of moments, materials and places. Each image is an
             invitation to look a little closer.
           </p>
-          <span className="gallery-count">06 IMAGES / SELECTED JOURNAL</span>
+          <span className="gallery-count">{total} IMAGES / SELECTED JOURNAL</span>
         </Reveal>
       </div>
 
@@ -40,14 +41,14 @@ function VisualGallery() {
             viewport={{ once: true, amount: 0.12 }}
             transition={{
               duration: shouldReduceMotion ? 0 : 0.72,
-              delay: shouldReduceMotion ? 0 : (index % 3) * 0.08,
+              delay: shouldReduceMotion ? 0 : (index % 4) * 0.06,
               ease: [0.22, 1, 0.36, 1],
             }}
           >
             <div className="gallery-image-wrap">
               <Photo image={item.image} className="gallery-image" />
               <div className="gallery-image-shade" />
-              <span className="gallery-number">{item.id} / 06</span>
+              <span className="gallery-number">{item.id} / {total}</span>
               <span className="gallery-open" aria-hidden="true">↗</span>
               <div className="gallery-caption">
                 <span>{item.category}</span>
@@ -59,7 +60,7 @@ function VisualGallery() {
       </div>
       <div className="gallery-foot">
         <span>AN OPEN ARCHIVE OF VISUAL CURIOSITIES</span>
-        <span>SCROLL TO KEEP EXPLORING ↓</span>
+        <span>10 FRAMES / LOOK CLOSER ↓</span>
       </div>
     </section>
   );

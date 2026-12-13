@@ -123,6 +123,8 @@ function SpotlightCanvas({ theme = "light" }) {
           pointerY.jump(event.clientY);
           smoothX.jump(event.clientX);
           smoothY.jump(event.clientY);
+          active.jump(1);
+          smoothActive.jump(1);
         } else {
           pointerX.set(event.clientX);
           pointerY.set(event.clientY);

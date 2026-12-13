@@ -17,8 +17,8 @@ const fragmentLines = [
   "  vec2 fragmentPosition = gl_FragCoord.xy / uDpr;",
   "  vec2 pointerPosition = vec2(uPointer.x, uResolution.y - uPointer.y) / uDpr;",
   "  float distanceFromPointer = distance(fragmentPosition, pointerPosition);",
-  "  float reveal = 1.0 - smoothstep(uRadius - (uFeather * 0.18), uRadius + uFeather, distanceFromPointer);",
-  "  float overlayAlpha = uDarkness * (1.0 - reveal * uActive);",
+  "  float featherEdge = smoothstep(uRadius, uRadius + uFeather, distanceFromPointer);",
+  "  float overlayAlpha = uDarkness * mix(1.0, featherEdge, uActive);",
   "  gl_FragColor = vec4(0.0, 0.0, 0.0, overlayAlpha);",
   "}",
 ];
