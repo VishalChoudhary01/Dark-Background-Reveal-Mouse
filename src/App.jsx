@@ -9,6 +9,7 @@ import ImageBanner from "./components/sections/ImageBanner";
 import VisualGallery from "./components/sections/VisualGallery";
 import EditorialStories from "./components/sections/EditorialStories";
 import LandscapeFeature from "./components/sections/LandscapeFeature";
+import CircularOrbitSection from "./components/sections/CircularOrbitSection";
 import Manifesto from "./components/sections/Manifesto";
 import ClosingSection from "./components/sections/ClosingSection";
 import ParallaxSection from "./components/sections/ParallaxSection";
@@ -54,6 +55,7 @@ function App() {
         <VisualGallery />
         <EditorialStories />
         <LandscapeFeature />
+        <CircularOrbitSection />
         <Manifesto />
         <ClosingSection />
         <ParallaxSection />

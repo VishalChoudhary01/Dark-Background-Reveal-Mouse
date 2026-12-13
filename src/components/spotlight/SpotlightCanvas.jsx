@@ -24,6 +24,7 @@ function SpotlightCanvas({ theme = "light" }) {
   const smoothX = useSpring(pointerX, SPOTLIGHT_CONFIG.spring);
   const smoothY = useSpring(pointerY, SPOTLIGHT_CONFIG.spring);
   const smoothActive = useSpring(active, SPOTLIGHT_CONFIG.activeSpring);
+  const smoothRadius = useSpring(active, SPOTLIGHT_CONFIG.radiusSpring);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -102,6 +103,7 @@ function SpotlightCanvas({ theme = "light" }) {
         const dpr = renderer.getPixelRatio();
         uniforms.uPointer.value.set(smoothX.get() * dpr, smoothY.get() * dpr);
         uniforms.uActive.value = smoothActive.get();
+        uniforms.uRadius.value = SPOTLIGHT_CONFIG.radius * smoothRadius.get();
         uniforms.uDarkness.value =
           themeRef.current === "dark"
             ? SPOTLIGHT_CONFIG.darkModeDarkness
@@ -114,6 +116,7 @@ function SpotlightCanvas({ theme = "light" }) {
       const unsubscribeX = smoothX.on("change", render);
       const unsubscribeY = smoothY.on("change", render);
       const unsubscribeActive = smoothActive.on("change", render);
+      const unsubscribeRadius = smoothRadius.on("change", render);
 
       const handlePointerMove = (event) => {
         if (event.pointerType === "touch") return;
@@ -124,8 +127,7 @@ function SpotlightCanvas({ theme = "light" }) {
           pointerY.jump(event.clientY);
           smoothX.jump(event.clientX);
           smoothY.jump(event.clientY);
-          active.jump(1);
-          smoothActive.jump(1);
+          active.set(1);
         } else {
           pointerX.set(event.clientX);
           pointerY.set(event.clientY);
@@ -171,6 +173,7 @@ function SpotlightCanvas({ theme = "light" }) {
         unsubscribeX();
         unsubscribeY();
         unsubscribeActive();
+        unsubscribeRadius();
         window.removeEventListener("pointermove", handlePointerMove);
         window.removeEventListener("blur", handlePointerLeave);
         window.removeEventListener("resize", handleResize);
@@ -193,7 +196,7 @@ function SpotlightCanvas({ theme = "light" }) {
       material?.dispose();
       renderer?.dispose();
     };
-  }, [active, pointerX, pointerY, smoothActive, smoothX, smoothY]);
+  }, [active, pointerX, pointerY, smoothActive, smoothRadius, smoothX, smoothY]);
 
   return (
     <canvas
