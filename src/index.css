@@ -2933,3 +2933,18 @@ body {
     transition: none;
   }
 }
+
+
+/* Keep the WebGL reveal above the complete page chrome, including the masthead. */
+.site-header {
+  z-index: 60;
+}
+
+.spotlight-canvas {
+  z-index: 70;
+  pointer-events: none;
+}
+
+.pointer-hint {
+  z-index: 71;
+}
