@@ -25,7 +25,7 @@ function CircularOrbitSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.24 }}
           transition={revealTransition}
-          className="relative z-10 order-2 max-w-[520px] tablet:order-1"
+          className="relative z-10 order-1 max-w-[520px]"
         >
           <div className="mb-8 flex items-center gap-3 border-b border-line pb-[18px]">
             <span className="h-px w-[25px] bg-accent" />
@@ -77,7 +77,7 @@ function CircularOrbitSection() {
             delay: shouldReduceMotion ? 0 : 0.08,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="relative order-1 mx-auto w-full max-w-[510px] tablet:order-2 tablet:max-w-[min(100%,570px)]"
+          className="relative order-2 mx-auto w-full max-w-[510px] tablet:max-w-[min(100%,570px)]"
         >
           <CircularTextOrbit
             imageSrc={photos.corridor.src}

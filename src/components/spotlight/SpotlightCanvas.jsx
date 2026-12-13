@@ -44,7 +44,7 @@ function SpotlightCanvas({ theme = "light" }) {
     let geometry;
     let uniforms;
     let disposed = false;
-    let hasPointerEntered = false;
+    let pointerInside = false;
 
     try {
       renderer = new THREE.WebGLRenderer({
@@ -121,8 +121,8 @@ function SpotlightCanvas({ theme = "light" }) {
       const handlePointerMove = (event) => {
         if (event.pointerType === "touch") return;
 
-        if (!hasPointerEntered) {
-          hasPointerEntered = true;
+        if (!pointerInside) {
+          pointerInside = true;
           pointerX.jump(event.clientX);
           pointerY.jump(event.clientY);
           smoothX.jump(event.clientX);
@@ -136,7 +136,10 @@ function SpotlightCanvas({ theme = "light" }) {
         active.set(1);
       };
 
-      const handlePointerLeave = () => active.set(0);
+      const handlePointerLeave = () => {
+        pointerInside = false;
+        active.set(0);
+      };
 
       const handleResize = () => {
         if (!renderer || disposed) return;
