@@ -6,9 +6,9 @@ function PageLoader({ visible, reducedMotion = false }) {
     : { duration: 0.3, ease: [0.22, 1, 0.36, 1] };
 
   return (
-    <AnimatePresence initial={false}>
-      {visible && (
-        <>
+    <>
+      <AnimatePresence initial={false}>
+        {visible && (
           <motion.div
             key="luma-loader-surface"
             className="fixed inset-0 z-[65] bg-paper-raised"
@@ -18,7 +18,11 @@ function PageLoader({ visible, reducedMotion = false }) {
             transition={exitTransition}
             aria-hidden="true"
           />
+        )}
+      </AnimatePresence>
 
+      <AnimatePresence initial={false}>
+        {visible && (
           <motion.div
             key="luma-loader-content"
             className="pointer-events-none fixed inset-0 z-[75] flex items-center justify-center px-6 text-ink"
@@ -58,9 +62,9 @@ function PageLoader({ visible, reducedMotion = false }) {
               </span>
             </div>
           </motion.div>
-        </>
-      )}
-    </AnimatePresence>
+        )}
+      </AnimatePresence>
+    </>
   );
 }
 
