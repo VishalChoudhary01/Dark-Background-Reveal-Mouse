@@ -74,25 +74,32 @@ function VisualGallery() {
             }}
           >
             <div className={"relative aspect-[1.05] min-h-0 w-full overflow-hidden bg-paper-deep mobile:aspect-auto mobile:h-full " + (["02", "05", "08"].includes(item.id) ? "max-[559px]:aspect-[1.2]" : "")}>
-              <img
-                src={item.image.src}
-                alt={item.image.alt}
-                loading="lazy"
-                decoding="async"
-                draggable={false}
-                className={"block h-full w-full origin-center transform-gpu object-cover [backface-visibility:hidden] [will-change:transform] transition-transform duration-[750ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06] group-focus-within:scale-[1.06] motion-reduce:transition-none " + (imagePositions[item.id] || "object-center")}
-              />
-              <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(8,9,7,0.76),rgba(8,9,7,0.04)_58%)]" />
-              <span className="absolute left-[17px] top-[15px] font-mono text-[8px] tracking-[0.1em] text-[rgba(255,252,242,0.82)]">
+              <motion.div
+                className="absolute inset-0 h-full w-full"
+                whileHover={shouldReduceMotion ? undefined : { scale: 1.075 }}
+                transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+                style={{ transformOrigin: "center", willChange: "transform" }}
+              >
+                <img
+                  src={item.image.src}
+                  alt={item.image.alt}
+                  loading="lazy"
+                  decoding="async"
+                  draggable={false}
+                  className={"block h-full w-full object-cover " + (imagePositions[item.id] || "object-center")}
+                />
+              </motion.div>
+              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgba(8,9,7,0.76),rgba(8,9,7,0.04)_58%)]" />
+              <span className="pointer-events-none absolute left-[17px] top-[15px] font-mono text-[8px] tracking-[0.1em] text-[rgba(255,252,242,0.82)]">
                 {item.id} / {total}
               </span>
               <span
-                className="absolute right-[17px] top-4 grid size-[31px] translate-y-[5px] place-items-center rounded-full border border-[rgba(255,255,255,0.42)] text-white opacity-0 transition-[opacity,transform] duration-[220ms] group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 max-[559px]:translate-y-0 max-[559px]:opacity-100"
+                className="pointer-events-none absolute right-[17px] top-4 grid size-[31px] translate-y-[5px] place-items-center rounded-full border border-[rgba(255,255,255,0.42)] text-white opacity-0 transition-[opacity,transform] duration-[220ms] group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 max-[559px]:translate-y-0 max-[559px]:opacity-100"
                 aria-hidden="true"
               >
                 ↗
               </span>
-              <div className="absolute bottom-[17px] left-[18px] right-[18px] text-[#f5f1e7]">
+              <div className="pointer-events-none absolute bottom-[17px] left-[18px] right-[18px] text-[#f5f1e7]">
                 <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-[rgba(245,241,231,0.72)]">
                   {item.category}
                 </span>

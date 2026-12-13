@@ -1,6 +1,13 @@
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { photos } from "../../data/gallery";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "motion/react";
+
+const architectureImage =
+  "https://images.unsplash.com/photo-1795257854646-866a15a7d5eb?auto=format&fit=crop&w=2600&q=90";
 
 function ParallaxSection() {
   const sectionRef = useRef(null);
@@ -8,127 +15,242 @@ function ParallaxSection() {
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start end", "end start"],
+    offset: ["start start", "end end"],
   });
 
-  // Each layer moves at a different rate to create real depth while scrolling.
-  const backgroundY = useTransform(scrollYProgress, [0, 1], [44, -44]);
-  const atmosphereY = useTransform(scrollYProgress, [0, 1], [105, -105]);
-  const architectureY = useTransform(scrollYProgress, [0, 1], [155, -155]);
-  const foregroundY = useTransform(scrollYProgress, [0, 1], [205, -205]);
-  const detailY = useTransform(scrollYProgress, [0, 1], [250, -250]);
+  // One photograph is repeated as aligned, clipped planes. Moving the planes
+  // apart reveals the same architectural scene beneath them, rather than
+  // introducing unrelated photos that break the sense of place.
+  const imageScale = useTransform(scrollYProgress, [0, 1], [1.035, 1.16]);
+  const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "-5%"]);
+  const leftPlaneX = useTransform(
+    scrollYProgress,
+    [0, 0.18, 0.62, 1],
+    ["0%", "0%", "-36%", "-36%"]
+  );
+  const rightPlaneX = useTransform(
+    scrollYProgress,
+    [0, 0.18, 0.62, 1],
+    ["0%", "0%", "36%", "36%"]
+  );
+  const ceilingPlaneY = useTransform(
+    scrollYProgress,
+    [0, 0.2, 0.62, 1],
+    ["0%", "0%", "-30%", "-30%"]
+  );
+  const floorPlaneY = useTransform(
+    scrollYProgress,
+    [0, 0.2, 0.62, 1],
+    ["0%", "0%", "31%", "31%"]
+  );
+  const openingOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.16, 0.46, 0.68, 1],
+    [0.7, 0.58, 0.3, 0.12, 0.08]
+  );
+  const openingTitleY = useTransform(
+    scrollYProgress,
+    [0, 0.2, 0.58],
+    [42, 0, -34]
+  );
+  const openingTitleOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.12, 0.34, 0.58],
+    [0, 1, 1, 0]
+  );
+  const finalTitleY = useTransform(
+    scrollYProgress,
+    [0.48, 0.74, 1],
+    [55, 0, -12]
+  );
+  const finalTitleOpacity = useTransform(
+    scrollYProgress,
+    [0.48, 0.68, 0.86, 1],
+    [0, 1, 1, 1]
+  );
+  const detailOpacity = useTransform(
+    scrollYProgress,
+    [0.28, 0.48, 0.8, 1],
+    [0, 1, 1, 0.8]
+  );
 
-  const parallaxStyle = (value) =>
-    shouldReduceMotion ? undefined : { y: value };
+  const scrollStyle = (style) => (shouldReduceMotion ? undefined : style);
 
   return (
     <section
       ref={sectionRef}
-      className="relative isolate min-h-[760px] overflow-hidden bg-[#10120e] text-[#f1eee5] tablet:min-h-[900px]"
-      aria-label="A layered study of perspective"
+      className={
+        shouldReduceMotion
+          ? "relative bg-[#080a08]"
+          : "relative h-[200svh] bg-[#080a08] mobile:h-[260svh] tablet:h-[300svh]"
+      }
+      aria-label="A layered architectural study of light"
     >
-      <motion.div
-        className="absolute inset-[-8%] will-change-transform"
-        style={parallaxStyle(backgroundY)}
+      <div
+        className={
+          shouldReduceMotion
+            ? "relative min-h-svh overflow-hidden"
+            : "sticky top-0 h-svh min-h-[540px] overflow-hidden"
+        }
       >
-        <img
-          src={photos.modernHouse.src}
-          alt=""
-          aria-hidden="true"
-          className="h-full w-full object-cover object-center opacity-55"
-          loading="lazy"
-          decoding="async"
-        />
-      </motion.div>
-
-      <motion.div
-        className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,10,8,0.86)_0%,rgba(8,10,8,0.42)_56%,rgba(8,10,8,0.2)_100%),linear-gradient(0deg,rgba(8,10,8,0.72),transparent_55%)]"
-        style={parallaxStyle(atmosphereY)}
-      />
-
-      <motion.div
-        className="pointer-events-none absolute -right-[8%] top-[9%] select-none font-display text-[clamp(110px,24vw,340px)] font-semibold leading-none tracking-[-0.12em] text-white/[0.055] will-change-transform"
-        style={parallaxStyle(atmosphereY)}
-        aria-hidden="true"
-      >
-        LUMA
-      </motion.div>
-
-      <div className="relative mx-auto grid min-h-[760px] max-w-[1600px] grid-cols-1 items-center gap-12 px-[22px] py-24 mobile:px-6 tablet:min-h-[900px] tablet:grid-cols-[0.9fr_1.1fr] tablet:gap-10 tablet:px-[clamp(40px,8vw,128px)]">
+        {/* The complete environment remains visible beneath every moving plane. */}
         <motion.div
-          className="relative z-20 max-w-[530px] pt-16 will-change-transform tablet:pt-0"
-          style={parallaxStyle(foregroundY)}
+          className="absolute inset-[-8%] will-change-transform"
+          style={scrollStyle({ scale: imageScale, y: imageY })}
         >
-          <p className="flex items-center gap-3 font-mono text-[9px] tracking-[0.14em] text-[#d5c09a]/80">
-            <span className="h-px w-7 bg-current" />
-            07 / 08 — BEYOND THE SURFACE
-          </p>
-          <h2 className="mt-8 font-display text-[clamp(58px,12vw,106px)] font-medium leading-[0.91] tracking-[-0.095em] text-[#f1eee5]">
-            A different
-            <br />
-            kind of
-            <br />
-            <em className="font-serif font-normal text-[#c5ad83]">depth.</em>
-          </h2>
-          <p className="mt-7 max-w-[345px] text-[13px] leading-[1.9] text-white/70">
-            Some things reveal themselves slowly. Move through the layers,
-            follow the light, and let the perspective shift.
-          </p>
-          <div className="mt-10 flex items-center gap-4 font-mono text-[8px] tracking-[0.12em] text-white/55">
-            <span className="h-px w-10 bg-[#c5ad83]/70" />
-            SCROLL TO MOVE THROUGH THE FRAME
-          </div>
+          <img
+            src={architectureImage}
+            alt="A view through concrete pillars into a warm, shadowed architectural courtyard"
+            className="h-full w-full object-cover object-center"
+            loading="lazy"
+            decoding="async"
+          />
         </motion.div>
 
-        <div className="relative z-10 mx-auto h-[440px] w-full max-w-[600px] tablet:h-[650px]">
-          <motion.div
-            className="absolute right-[2%] top-[1%] h-[74%] w-[72%] overflow-hidden border border-white/25 bg-[#252b22] shadow-[0_35px_100px_rgba(0,0,0,0.34)] will-change-transform"
-            style={parallaxStyle(architectureY)}
-          >
-            <img
-              src={photos.mountain.src}
-              alt="A mountain ridge rising above clouds in warm light"
-              className="h-full w-full object-cover"
-              loading="lazy"
-              decoding="async"
+        {/* Aligned photo masks behave like architectural shutters opening. */}
+        {!shouldReduceMotion && (
+          <>
+            <motion.img
+              src={architectureImage}
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-[-8%] hidden h-[116%] w-[116%] object-cover object-center will-change-transform max-[559px]:block"
+              style={{
+                x: leftPlaneX,
+                y: imageY,
+                scale: imageScale,
+                clipPath: "polygon(0 0, 29% 0, 29% 100%, 0 100%)",
+              }}
             />
-            <span className="absolute right-4 top-4 font-mono text-[8px] tracking-[0.1em] text-white/75">LAYER / 02</span>
-          </motion.div>
-
-          <motion.div
-            className="absolute bottom-[2%] left-[1%] h-[48%] w-[54%] overflow-hidden border-[5px] border-[#10120e] bg-[#d9d3c6] shadow-[0_28px_80px_rgba(0,0,0,0.42)] will-change-transform"
-            style={parallaxStyle(foregroundY)}
-          >
-            <img
-              src={photos.courtyard.src}
-              alt="A quiet geometric courtyard with plants and sunlight"
-              className="h-full w-full object-cover"
-              loading="lazy"
-              decoding="async"
+            <motion.img
+              src={architectureImage}
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-[-8%] hidden h-[116%] w-[116%] object-cover object-center will-change-transform max-[559px]:block"
+              style={{
+                x: rightPlaneX,
+                y: imageY,
+                scale: imageScale,
+                clipPath: "polygon(71% 0, 100% 0, 100% 100%, 71% 100%)",
+              }}
             />
-            <span className="absolute bottom-3 left-3 font-mono text-[7px] tracking-[0.1em] text-white drop-shadow">LAYER / 03</span>
-          </motion.div>
+            <motion.img
+              src={architectureImage}
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-[-8%] hidden h-[116%] w-[116%] object-cover object-center will-change-transform mobile:block"
+              style={{
+                x: leftPlaneX,
+                y: imageY,
+                scale: imageScale,
+                clipPath: "polygon(0 0, 27% 0, 27% 100%, 0 100%)",
+              }}
+            />
+            <motion.img
+              src={architectureImage}
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-[-8%] hidden h-[116%] w-[116%] object-cover object-center will-change-transform mobile:block"
+              style={{
+                x: rightPlaneX,
+                y: imageY,
+                scale: imageScale,
+                clipPath: "polygon(73% 0, 100% 0, 100% 100%, 73% 100%)",
+              }}
+            />
+            <motion.img
+              src={architectureImage}
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-[-8%] hidden h-[116%] w-[116%] object-cover object-center will-change-transform mobile:block"
+              style={{
+                y: ceilingPlaneY,
+                x: "0%",
+                scale: imageScale,
+                clipPath: "polygon(0 0, 100% 0, 100% 18%, 0 18%)",
+              }}
+            />
+            <motion.img
+              src={architectureImage}
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-[-8%] hidden h-[116%] w-[116%] object-cover object-center will-change-transform mobile:block"
+              style={{
+                y: floorPlaneY,
+                x: "0%",
+                scale: imageScale,
+                clipPath: "polygon(0 82%, 100% 82%, 100% 100%, 0 100%)",
+              }}
+            />
+          </>
+        )}
 
-          <motion.div
-            className="absolute -left-[2%] top-[12%] z-20 grid size-[92px] place-items-center rounded-full border border-[#c5ad83]/70 bg-[#10120e]/75 text-center font-mono text-[7px] leading-[1.8] tracking-[0.1em] text-[#d6c29d] backdrop-blur-sm tablet:-left-[5%] tablet:size-[112px] will-change-transform"
-            style={parallaxStyle(detailY)}
-          >
-            <span>FORM<br />&amp;<br />FEELING</span>
-          </motion.div>
+        {/* A restrained dark treatment protects the editorial text and adds depth. */}
+        <motion.div
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(6,8,7,0.82)_0%,rgba(6,8,7,0.4)_48%,rgba(6,8,7,0.12)_100%),linear-gradient(0deg,rgba(6,8,7,0.7),transparent_55%)]"
+          style={scrollStyle({ opacity: openingOpacity })}
+        />
 
-          <motion.div
-            className="absolute -bottom-[3%] right-[1%] z-20 h-[1px] w-[46%] origin-right bg-[#c5ad83]/80 will-change-transform"
-            style={parallaxStyle(detailY)}
-          />
-          <span className="absolute bottom-[8%] right-[3%] z-20 font-mono text-[8px] tracking-[0.13em] text-white/65">
-            FIG. 07 — LAYERS OF LIGHT
-          </span>
+        <div className="pointer-events-none absolute inset-0 border-y border-white/10" />
+        <div className="pointer-events-none absolute inset-x-[22px] top-[22px] z-30 flex items-center justify-between font-mono text-[7px] tracking-[0.13em] text-white/65 mobile:inset-x-6 mobile:top-7 mobile:text-[8px] tablet:inset-x-[clamp(40px,8vw,128px)]">
+          <span>07 / 08 — AN ARCHITECTURAL STUDY</span>
+          <span className="hidden mobile:inline">WALDEN 7 / BARCELONA</span>
         </div>
-      </div>
 
-      <div className="pointer-events-none absolute inset-x-[22px] bottom-6 z-30 flex justify-between font-mono text-[7px] tracking-[0.12em] text-white/45 mobile:inset-x-6 mobile:text-[8px] tablet:inset-x-[clamp(40px,8vw,128px)]">
-        <span>THE IMAGE IS NEVER JUST ONE THING</span>
-        <span>08 / 08</span>
+        <motion.div
+          className="absolute left-[22px] top-[22%] z-20 max-w-[540px] mobile:left-6 mobile:top-[24%] tablet:left-[clamp(40px,8vw,128px)]"
+          style={scrollStyle({
+            y: openingTitleY,
+            opacity: openingTitleOpacity,
+          })}
+        >
+          <p className="mb-6 flex items-center gap-3 font-mono text-[8px] tracking-[0.15em] text-[#d5c09a] mobile:text-[9px]">
+            <span className="h-px w-7 bg-current" />
+            FORM / LIGHT / STILLNESS
+          </p>
+          <h2 className="font-display text-[clamp(54px,11vw,100px)] font-medium leading-[0.9] tracking-[-0.095em] text-[#f1eee5] tablet:text-[clamp(72px,8.6vw,122px)]">
+            Space is
+            <br />
+            shaped by
+            <br />
+            <em className="font-serif font-normal text-[#c5ad83]">light.</em>
+          </h2>
+          <p className="mt-6 max-w-[320px] text-[12px] leading-[1.9] text-white/70 mobile:text-[13px]">
+            A quiet study of solid forms, open space, and the shadows between them.
+          </p>
+        </motion.div>
+
+        <motion.div
+          className="absolute bottom-[15%] right-[22px] z-20 max-w-[390px] text-right mobile:right-6 tablet:right-[clamp(40px,8vw,128px)]"
+          style={scrollStyle({
+            y: finalTitleY,
+            opacity: finalTitleOpacity,
+          })}
+        >
+          <p className="font-mono text-[8px] tracking-[0.14em] text-[#d5c09a]">
+            THE VIEW OPENS
+          </p>
+          <h3 className="mt-5 font-display text-[clamp(38px,7vw,74px)] font-medium leading-[0.95] tracking-[-0.08em] text-[#f1eee5]">
+            Look closer.
+            <br />
+            <em className="font-serif font-normal text-[#c5ad83]">See further.</em>
+          </h3>
+          <p className="ml-auto mt-5 max-w-[280px] text-[11px] leading-[1.8] text-white/65">
+            The same place, seen from another point of view.
+          </p>
+        </motion.div>
+
+        <motion.div
+          className="pointer-events-none absolute bottom-[8%] left-[22px] z-30 font-mono text-[7px] tracking-[0.12em] text-white/55 mobile:left-6 mobile:text-[8px] tablet:left-[clamp(40px,8vw,128px)]"
+          style={scrollStyle({ opacity: detailOpacity })}
+        >
+          <span className="block">CONCRETE / SHADOW / OPENING</span>
+          <span className="mt-2 block text-[#d5c09a]">SCROLL TO REVEAL THE SPACE ↓</span>
+        </motion.div>
+
+        <div className="pointer-events-none absolute bottom-7 right-[22px] z-30 font-mono text-[7px] tracking-[0.13em] text-white/55 mobile:right-6 mobile:text-[8px] tablet:right-[clamp(40px,8vw,128px)]">
+          PHOTO / KTO.TO. RADEK
+        </div>
       </div>
     </section>
   );
