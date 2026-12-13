@@ -24,6 +24,12 @@ npm run lint
 npm run build
 ~~~
 
+## Light and dark themes
+
+Use the theme control in the header to switch between the original warm paper palette and a coordinated charcoal-and-brass dark palette. The selected theme is saved in local storage and restored on the next visit. A small early head script applies the saved theme before the app paints to avoid a light-to-dark flash.
+
+The spotlight overlay also adjusts its darkness for the active theme. Theme tokens and the main dark-mode component overrides live in src/index.css; the dark-mode spotlight value is in src/components/spotlight/spotlight-config.js.
+
 ## How the reveal works
 
 The site content is rendered only once. SpotlightCanvas mounts a single transparent Three.js renderer above the application content. Its fragment shader draws a black overlay whose alpha is reduced inside a radial area around the pointer.
