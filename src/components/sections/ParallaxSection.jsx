@@ -5,9 +5,9 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
+import { photos } from "../../data/gallery";
 
-const architectureImage =
-  "https://images.unsplash.com/photo-1795257854646-866a15a7d5eb?auto=format&fit=crop&w=2600&q=90";
+const architectureImage = photos.courtyard.src;
 
 function ParallaxSection() {
   const sectionRef = useRef(null);
@@ -100,7 +100,7 @@ function ParallaxSection() {
         >
           <img
             src={architectureImage}
-            alt="A view through concrete pillars into a warm, shadowed architectural courtyard"
+            alt={photos.courtyard.alt}
             className="h-full w-full object-cover object-center"
             loading="lazy"
             decoding="async"
@@ -194,7 +194,7 @@ function ParallaxSection() {
         <div className="pointer-events-none absolute inset-0 border-y border-white/10" />
         <div className="pointer-events-none absolute inset-x-[22px] top-[22px] z-30 flex items-center justify-between font-mono text-[7px] tracking-[0.13em] text-white/65 mobile:inset-x-6 mobile:top-7 mobile:text-[8px] tablet:inset-x-[clamp(40px,8vw,128px)]">
           <span>07 / 08 — AN ARCHITECTURAL STUDY</span>
-          <span className="hidden mobile:inline">WALDEN 7 / BARCELONA</span>
+          <span className="hidden mobile:inline">COURTYARD STUDY / 01</span>
         </div>
 
         <motion.div
@@ -249,7 +249,7 @@ function ParallaxSection() {
         </motion.div>
 
         <div className="pointer-events-none absolute bottom-7 right-[22px] z-30 font-mono text-[7px] tracking-[0.13em] text-white/55 mobile:right-6 mobile:text-[8px] tablet:right-[clamp(40px,8vw,128px)]">
-          PHOTO / KTO.TO. RADEK
+          PHOTOGRAPHY / MIGUEL PICQ
         </div>
       </div>
     </section>
