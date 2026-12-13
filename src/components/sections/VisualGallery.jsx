@@ -1,4 +1,4 @@
-import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { galleryItems } from "../../data/gallery";
 import Reveal from "../ui/Reveal";
 
@@ -25,37 +25,6 @@ const imagePositions = {
   "07": "object-[center_52%]",
   "08": "object-[center_56%]",
 };
-
-function GalleryImage({ image, className, shouldReduceMotion }) {
-  // Keep the hover scale on its own MotionValue so it never competes with
-  // the parent card's whileInView transform.
-  const scale = useMotionValue(1);
-  const smoothScale = useSpring(scale, {
-    stiffness: 260,
-    damping: 34,
-    mass: 0.62,
-  });
-
-  return (
-    <motion.img
-      src={image.src}
-      alt={image.alt}
-      loading="lazy"
-      decoding="async"
-      draggable={false}
-      className={className}
-      style={{
-        scale: smoothScale,
-        willChange: "transform",
-        backfaceVisibility: "hidden",
-      }}
-      onHoverStart={() => {
-        if (!shouldReduceMotion) scale.set(1.045);
-      }}
-      onHoverEnd={() => scale.set(1)}
-    />
-  );
-}
 
 function VisualGallery() {
   const shouldReduceMotion = useReducedMotion();
@@ -105,10 +74,13 @@ function VisualGallery() {
             }}
           >
             <div className={"relative aspect-[1.05] min-h-0 w-full overflow-hidden bg-paper-deep mobile:aspect-auto mobile:h-full " + (["02", "05", "08"].includes(item.id) ? "max-[559px]:aspect-[1.2]" : "")}>
-              <GalleryImage
-                image={item.image}
-                shouldReduceMotion={shouldReduceMotion}
-                className={"block h-full w-full object-cover " + (imagePositions[item.id] || "object-center")}
+              <img
+                src={item.image.src}
+                alt={item.image.alt}
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+                className={"block h-full w-full origin-center transform-gpu object-cover [backface-visibility:hidden] [will-change:transform] transition-transform duration-[750ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06] group-focus-within:scale-[1.06] motion-reduce:transition-none " + (imagePositions[item.id] || "object-center")}
               />
               <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(8,9,7,0.76),rgba(8,9,7,0.04)_58%)]" />
               <span className="absolute left-[17px] top-[15px] font-mono text-[8px] tracking-[0.1em] text-[rgba(255,252,242,0.82)]">

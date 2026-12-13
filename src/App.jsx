@@ -11,6 +11,7 @@ import EditorialStories from "./components/sections/EditorialStories";
 import LandscapeFeature from "./components/sections/LandscapeFeature";
 import Manifesto from "./components/sections/Manifesto";
 import ClosingSection from "./components/sections/ClosingSection";
+import ParallaxSection from "./components/sections/ParallaxSection";
 import SpotlightCanvas from "./components/spotlight/SpotlightCanvas";
 
 function App() {
@@ -55,6 +56,7 @@ function App() {
         <LandscapeFeature />
         <Manifesto />
         <ClosingSection />
+        <ParallaxSection />
       </main>
       <Footer />
       <SpotlightCanvas theme={theme} />
