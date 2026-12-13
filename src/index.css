@@ -2362,3 +2362,23 @@ body {
     transition: none;
   }
 }
+
+
+/* Small finishing corrections for the editorial layout. */
+.theme-toggle {
+  border-radius: 3px;
+}
+
+.closing-copy > p:not(.eyebrow) {
+  max-width: 350px;
+  margin: 24px 0 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle {
+    transition: none;
+  }
+}
