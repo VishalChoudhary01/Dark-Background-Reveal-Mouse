@@ -30,7 +30,7 @@ function App() {
     document.documentElement.style.colorScheme = theme;
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", theme === "dark" ? "#11130f" : "#e9e7e0");
+      ?.setAttribute("content", theme === "dark" ? "#070907" : "#e9e7e0");
 
     try {
       localStorage.setItem("luma-field-theme", theme);
@@ -44,7 +44,7 @@ function App() {
   };
 
   const page = (
-    <div className="site-shell">
+    <div className="relative isolate min-h-screen overflow-clip bg-paper text-ink transition-colors duration-[360ms]">
       <Header theme={theme} onThemeToggle={handleThemeToggle} />
       <main>
         <Hero />
@@ -58,8 +58,11 @@ function App() {
       </main>
       <Footer />
       <SpotlightCanvas theme={theme} />
-      <div className="pointer-hint" aria-hidden="true">
-        <span className="pointer-hint-dot" />
+      <div
+        className="pointer-events-none fixed bottom-6 right-6 z-[71] flex items-center gap-2 font-mono text-[8px] tracking-[0.12em] text-ink-muted max-[559px]:hidden"
+        aria-hidden="true"
+      >
+        <span className="size-1.5 rounded-full bg-accent" />
         MOVE TO REVEAL
       </div>
     </div>

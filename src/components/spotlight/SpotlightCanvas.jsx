@@ -16,6 +16,7 @@ function SpotlightCanvas({ theme = "light" }) {
   useEffect(() => {
     renderRef.current?.();
   }, [theme]);
+
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const active = useMotionValue(0);
@@ -197,7 +198,7 @@ function SpotlightCanvas({ theme = "light" }) {
   return (
     <canvas
       ref={canvasRef}
-      className="spotlight-canvas"
+      className="pointer-events-none fixed inset-0 z-[70] h-full w-full"
       aria-hidden="true"
       tabIndex={-1}
     />

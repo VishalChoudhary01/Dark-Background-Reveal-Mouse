@@ -27,31 +27,57 @@ const stories = [
 
 function EditorialStories() {
   return (
-    <section className="stories-section section-pad" id="stories">
-      <div className="section-heading">
-        <p className="eyebrow"><span className="eyebrow-line" />TWO WAYS OF SEEING</p>
-        <span className="section-index">03 / 08</span>
+    <section className="bg-paper-deep px-[22px] py-[76px] transition-colors duration-[360ms] mobile:px-[clamp(24px,9.2vw,148px)] mobile:py-[clamp(82px,9vw,142px)]" id="stories">
+      <div className="flex items-center justify-between border-b border-line pb-[18px]">
+        <p className="flex items-center gap-3 font-mono text-[9px] leading-[1.55] tracking-[0.13em] text-ink-muted">
+          <span className="inline-block h-px w-[25px] bg-current" />
+          TWO WAYS OF SEEING
+        </p>
+        <span className="font-mono text-[8px] tracking-[0.1em] text-ink-muted">03 / 08</span>
       </div>
 
-      <div className="story-stack">
-        {stories.map((story, index) => (
-          <article
-            className={"story-row story-row--" + story.imageSide}
-            key={story.id}
-          >
-            <Reveal className="story-image-wrap" delay={index * 0.04}>
-              <Photo image={story.image} className="story-image" />
-              <span className="story-image-note">{story.note}</span>
-            </Reveal>
-            <Reveal className="story-copy" delay={0.12 + index * 0.05}>
-              <span className="overline">{story.id} / {story.kicker}</span>
-              <h2>{story.title}</h2>
-              <p>{story.copy}</p>
-              <span className="story-rule" />
-              <span className="story-index">FIELD NOTE {story.id}</span>
-            </Reveal>
-          </article>
-        ))}
+      <div className="grid gap-[68px] pt-12 mobile:gap-[clamp(84px,12vw,170px)] mobile:pt-[clamp(62px,8vw,110px)]">
+        {stories.map((story, index) => {
+          const isRight = story.imageSide === "right";
+
+          return (
+            <article
+              className="grid grid-cols-1 items-center gap-[25px] mobile:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] mobile:gap-7 tablet:gap-[clamp(50px,10vw,150px)]"
+              key={story.id}
+            >
+              <Reveal
+                className={"relative min-w-0 " + (isRight ? "mobile:col-start-2 mobile:row-start-1" : "mobile:col-start-1 mobile:row-start-1")}
+                delay={index * 0.04}
+              >
+                <Photo
+                  image={story.image}
+                  className="block h-[390px] w-full object-cover mobile:h-[440px] tablet:h-[clamp(390px,48vw,620px)]"
+                />
+                <span className="mt-[13px] block font-mono text-[8px] tracking-[0.11em] text-ink-muted">
+                  {story.note}
+                </span>
+              </Reveal>
+              <Reveal
+                className={"max-w-[470px] py-[22px] max-[559px]:py-0 " + (isRight ? "mobile:col-start-1 mobile:row-start-1" : "mobile:col-start-2 mobile:row-start-1")}
+                delay={0.12 + index * 0.05}
+              >
+                <span className="font-mono text-[9px] leading-[1.55] tracking-[0.13em] text-ink-muted">
+                  {story.id} / {story.kicker}
+                </span>
+                <h2 className="mt-[25px] font-display text-[48px] font-medium leading-none tracking-[-0.085em] text-ink mobile:text-[clamp(36px,5vw,52px)] tablet:text-[clamp(42px,5vw,72px)]">
+                  {story.title}
+                </h2>
+                <p className="mt-6 max-w-[405px] text-[13px] leading-[1.95] text-ink-soft">
+                  {story.copy}
+                </p>
+                <span className="mt-[34px] block h-px w-11 bg-accent" />
+                <span className="mt-[15px] block font-mono text-[8px] tracking-[0.1em] text-ink-muted">
+                  FIELD NOTE {story.id}
+                </span>
+              </Reveal>
+            </article>
+          );
+        })}
       </div>
     </section>
   );
