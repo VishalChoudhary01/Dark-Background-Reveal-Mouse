@@ -9,6 +9,17 @@
       content="Luma Field — an interactive study in light, contrast, and attention."
     />
     <meta name="theme-color" content="#e9e7e0" />
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("luma-field-theme");
+        if (savedTheme === "dark") {
+          document.documentElement.dataset.theme = "dark";
+          document.documentElement.style.colorScheme = "dark";
+        }
+      } catch {
+        // Continue with the default light theme when storage is unavailable.
+      }
+    </script>
     <title>Luma Field — An Interactive Study in Light</title>
   </head>
   <body>
