@@ -1,5 +1,6 @@
 function Photo({
   image,
+  imageRef,
   className = "",
   loading = "lazy",
   fetchPriority,
@@ -9,6 +10,7 @@ function Photo({
 }) {
   return (
     <img
+      ref={imageRef}
       className={className}
       src={image.src}
       alt={image.alt}

@@ -17,14 +17,13 @@ import SpotlightCanvas from "./components/spotlight/SpotlightCanvas";
 import ScrollProgressBar from "./components/ui/ScrollProgressBar";
 import PageLoader from "./components/loading/PageLoader";
 
-const MIN_LOADER_MS = 120;
-const MAX_LOADER_WAIT_MS = 720;
-
 function App() {
   const shouldReduceMotion = useReducedMotion();
   const lenisRef = useRef(null);
   const heroReadyRef = useRef(false);
-  const finishLoaderRef = useRef(null);
+  const documentReadyRef = useRef(false);
+  const fontsReadyRef = useRef(false);
+  const checkReadyRef = useRef(null);
   const [isLoading, setIsLoading] = useState(true);
   const [hasEntered, setHasEntered] = useState(false);
   const [theme, setTheme] = useState(() => {
@@ -39,41 +38,60 @@ function App() {
 
   const handleHeroReady = useCallback(() => {
     heroReadyRef.current = true;
-    finishLoaderRef.current?.();
+    checkReadyRef.current?.();
   }, []);
 
   useEffect(() => {
-    let finished = false;
-    let fallbackTimer;
-    let releaseTimer;
-    const startedAt = performance.now();
+    let disposed = false;
+    let loadHandled = false;
+    let releaseFrame = 0;
 
-    const finish = () => {
-      if (finished) return;
-      finished = true;
-      window.clearTimeout(fallbackTimer);
+    const checkReady = () => {
+      if (
+        disposed ||
+        !heroReadyRef.current ||
+        !documentReadyRef.current ||
+        !fontsReadyRef.current
+      ) {
+        return;
+      }
 
-      const remaining = Math.max(
-        0,
-        MIN_LOADER_MS - (performance.now() - startedAt)
-      );
-
-      releaseTimer = window.setTimeout(() => {
+      window.cancelAnimationFrame(releaseFrame);
+      releaseFrame = window.requestAnimationFrame(() => {
+        if (disposed) return;
         setHasEntered(true);
         setIsLoading(false);
-      }, remaining);
+      });
     };
 
-    finishLoaderRef.current = finish;
-    fallbackTimer = window.setTimeout(finish, MAX_LOADER_WAIT_MS);
+    const handleDocumentLoad = () => {
+      if (loadHandled) return;
+      loadHandled = true;
+      documentReadyRef.current = true;
 
-    // The hero image can finish before this effect runs on a warm cache.
-    if (heroReadyRef.current) finish();
+      // Font readiness avoids shifting the hero after the loader exits.
+      Promise.resolve(document.fonts?.ready)
+        .catch(() => undefined)
+        .then(() => {
+          if (disposed) return;
+          fontsReadyRef.current = true;
+          checkReady();
+        });
+    };
+
+    checkReadyRef.current = checkReady;
+    window.addEventListener("load", handleDocumentLoad, { once: true });
+
+    // Covers cached navigations where the load event fired before React mounted.
+    if (document.readyState === "complete") {
+      handleDocumentLoad();
+    }
 
     return () => {
-      window.clearTimeout(fallbackTimer);
-      window.clearTimeout(releaseTimer);
-      if (finishLoaderRef.current === finish) finishLoaderRef.current = null;
+      disposed = true;
+      window.cancelAnimationFrame(releaseFrame);
+      window.removeEventListener("load", handleDocumentLoad);
+      if (checkReadyRef.current === checkReady) checkReadyRef.current = null;
     };
   }, []);
 
@@ -111,6 +129,7 @@ function App() {
         <ParallaxSection />
       </main>
       <Footer />
+      {/* One renderer: ambient circular drift during loading, then live cursor control. */}
       <SpotlightCanvas theme={theme} mode={isLoading ? "ambient" : "pointer"} />
       {!isLoading && <ScrollProgressBar lenisRef={lenisRef} />}
       {!isLoading && (

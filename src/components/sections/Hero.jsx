@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { photos } from "../../data/gallery";
 import Photo from "../ui/Photo";
@@ -13,6 +14,33 @@ function ArrowIcon() {
 
 function Hero({ onImageReady, entered = false }) {
   const shouldReduceMotion = useReducedMotion();
+  const heroImageRef = useRef(null);
+
+  const markImageReady = useCallback(
+    (image) => {
+      if (!image) {
+        onImageReady?.();
+        return;
+      }
+
+      // Decode the already-downloaded hero image before revealing the page.
+      if (image.naturalWidth > 0 && typeof image.decode === "function") {
+        image.decode().catch(() => undefined).then(() => onImageReady?.());
+      } else {
+        // A failed image should never hold the loading screen open.
+        onImageReady?.();
+      }
+    },
+    [onImageReady]
+  );
+
+  useEffect(() => {
+    const image = heroImageRef.current;
+    if (image?.complete) markImageReady(image);
+  }, [markImageReady]);
+
+  const handleImageLoad = (event) => markImageReady(event.currentTarget);
+  const handleImageError = () => onImageReady?.();
 
   return (
     <section
@@ -67,12 +95,13 @@ function Hero({ onImageReady, entered = false }) {
         <div className="relative h-[460px] w-full overflow-hidden bg-paper-deep mobile:h-[clamp(450px,85vw,650px)] tablet:h-[clamp(500px,55vw,710px)]">
           <Photo
             image={photos.hero}
+            imageRef={heroImageRef}
             className="h-full w-full object-cover object-[50%_55%]"
             loading="eager"
             fetchPriority="high"
             sizes="(max-width: 720px) 100vw, 48vw"
-            onLoad={onImageReady}
-            onError={onImageReady}
+            onLoad={handleImageLoad}
+            onError={handleImageError}
           />
           <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(10,10,9,0.28),transparent_29%,transparent_65%,rgba(10,10,9,0.54))]" />
           <div className="absolute left-[22px] right-[22px] top-[21px] flex justify-between gap-3 font-mono text-[8px] tracking-[0.11em] text-[rgba(250,247,237,0.78)]">
